@@ -1,34 +1,26 @@
 const btnMostrarInfo = document.querySelector('#btnMostrar')
 const pInfo = document.querySelector('#info')
 
-
 // Esta funcion llama al API para devolver los datos 
-const mostrarInfo = () => {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            let conexion = true
-            if (conexion) {
-                let alumno = {
-                    nombre: 'Pepe',
-                    correo: 'pepe@example.com'
-                }
-                resolve(alumno)
-            } else {
-                let error = 'Error conexion perdida'
-                reject(error)
-            }
-        }, 2000);
-    })
+const llamarAPI = async () => {
+
+    let conexion = false
+
+    if (!conexion) {
+        throw ('Erro: connexion perdida')
+    }
+
+    let alumno = { nombre: 'Pepe', correo: 'pepe@example.com' }
+    return alumno
 }
 
 
 btnMostrarInfo.addEventListener('click', () => {
-
-    mostrarInfo().then(resolve => {
-        let texto = `Nombre: ${resolve.nombre} \t Correo: ${resolve.correo}`
-        pInfo.textContent = texto
-    })
-        .catch(reject => {
-            pInfo.textContent = reject
-        })
+    mostrarInfo()
 })
+
+const mostrarInfo = async () => {
+
+    await llamarAPI().then(resp => pInfo.textContent = `Nombre: ${resp.nombre} ------- correo: ${resp.correo}`)
+        .catch(err => pInfo.textContent = err)
+} 
